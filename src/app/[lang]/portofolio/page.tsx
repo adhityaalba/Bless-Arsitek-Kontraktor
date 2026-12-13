@@ -7,8 +7,7 @@ import { VideoLite } from "@/components/portfolio/VideoLite";
 import { FloatingWa } from "@/components/sections/FloatingWa";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
-import { ArrowUpRight } from "@/components/ui/icons";
-import { SheetLabel } from "@/components/ui/SheetLabel";
+import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 import { WaButton } from "@/components/ui/WaButton";
 import { business } from "@/content/business";
 import { getDictionary, hasLocale } from "@/content/dictionaries";
@@ -62,24 +61,22 @@ export default async function PortfolioPage({ params }: PageProps<"/[lang]/porto
       </a>
       <Header lang={lang} dict={dict} />
       <main id="main">
-        <section className="section pg" data-theme="paper">
-          <div className="container">
-            <SheetLabel no="P-01">{p.label}</SheetLabel>
-            <div className="section-head">
-              <h1 className="h2">{p.pageTitle}</h1>
-              <p className="lead">{p.pageLead}</p>
+        <section className="pg" data-field="stone">
+          <div className="wrap">
+            <div className="g12 pg__head">
+              <h1 className="t-head">{p.pageTitle}</h1>
+              <p className="t-body">{p.pageLead}</p>
             </div>
             <PortfolioGrid items={items} filters={filters} labels={{ filter: p.filter, ask: p.ask, empty: p.empty }} />
           </div>
         </section>
-        <section className="section section--grid" data-theme="dark" id="video">
-          <div className="container">
-            <SheetLabel no="P-02">{p.videosTitle}</SheetLabel>
-            <div className="section-head">
-              <h2 className="h2" data-reveal>
+        <section className="sec vds" data-field="ink" id="video">
+          <div className="wrap">
+            <div className="g12 pg__head">
+              <h2 className="t-head" data-reveal>
                 {p.videosTitle}
               </h2>
-              <p className="lead" data-reveal>
+              <p className="t-body" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
                 {p.videosLead}
               </p>
             </div>
@@ -89,13 +86,14 @@ export default async function PortfolioPage({ params }: PageProps<"/[lang]/porto
               ))}
             </div>
             <div className="pg__end">
+              <WaButton message={dict.wa.general}>{dict.hero.cta}</WaButton>
               <a className="link" href={business.social.youtube} target="_blank" rel="noopener noreferrer">
                 {p.channel}
-                <ArrowUpRight />
+                <ArrowUpRight className="arrow" />
               </a>
-              <WaButton message={dict.wa.general}>{dict.hero.cta}</WaButton>
-              <Link href={`/${lang}`} className="btn btn--line">
+              <Link href={`/${lang}`} className="link">
                 {p.back}
+                <ArrowRight className="arrow" />
               </Link>
             </div>
           </div>

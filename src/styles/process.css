@@ -1,95 +1,116 @@
-/* ───────────── Alur kerja: model isometrik CSS 3D ───────────── */
+/* ───────────── Alur kerja: kalimat menuruni tangga, rumah tersusun ───────────── */
 @property --g {
   syntax: "<number>";
   inherits: true;
   initial-value: 1;
 }
 
-.proc {
+.prc__stack {
+  position: relative;
   display: grid;
-  gap: 0;
 }
-.proc__model {
+.prc__model {
   position: sticky;
-  top: var(--header-h);
+  top: var(--rail-h);
   z-index: 2;
-  height: min(46svh, 24rem);
+  height: min(40svh, 19rem);
+  margin-inline: calc(-1 * var(--m));
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
   overflow: hidden;
+  container-type: size;
 }
-.proc__tag {
-  position: absolute;
-  left: 0;
-  bottom: 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.proc__tag span {
-  color: var(--accent-text);
-  padding: 0.2rem 0.5rem;
-  border: 1px solid var(--line-strong);
-  font-variant-numeric: tabular-nums;
-}
-.proc__steps li {
+.prc__lines {
   display: grid;
-  gap: 0.6rem;
-  padding-block: clamp(2.25rem, 9svh, 4.5rem);
-  border-bottom: 1px solid var(--line);
-  opacity: 0.45;
-  transition: opacity var(--dur-2) var(--ease-out);
+  gap: 2.5rem;
+  padding-top: 1.5rem;
 }
-.proc__steps li.is-active {
-  opacity: 1;
+.prc__lines li {
+  display: grid;
+  gap: 0.75rem;
+  margin-left: calc(var(--s) * 6vw);
 }
-.proc__no {
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent-text);
+.prc__lines p {
+  max-width: 34ch;
 }
-.proc__cta {
-  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+.prc__cta {
+  margin-top: clamp(3rem, 6vw, 5rem);
 }
 @media (min-width: 64rem) {
-  .proc {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(2rem, 5vw, 6rem);
-    align-items: start;
+  .prc__stack {
+    --col: calc((100% + var(--gap)) / 12);
   }
-  .proc__model {
-    order: 2;
-    top: calc(var(--header-h) + 6svh);
-    height: min(70svh, 38rem);
-    border: 1px solid var(--line);
+  .prc__model {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(var(--col) * 3 - var(--gap));
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+    background: none;
+    overflow: visible;
   }
-  .proc__tag {
-    left: 1.25rem;
-    bottom: 1.25rem;
+  .prc__lines {
+    gap: 3.5rem;
+    padding-top: 0;
   }
-  .proc__steps li {
-    min-height: 44svh;
-    align-content: center;
-    padding-block: 2.5rem;
+  .prc__lines li {
+    margin-left: calc(var(--s) * var(--col) * 1.5);
   }
+  .prc__cta {
+    margin-left: calc((100% + var(--gap)) / 12 * 6);
+  }
+}
+
+/* Panggung ditahan (dipasang ProcessStack bila muat): kalimat menyala bergantian */
+.prc__run[data-pinned="true"] .prc__stack {
+  position: sticky;
+  top: var(--rail-h);
+  height: calc(100svh - var(--rail-h));
+  align-content: center;
+}
+.prc__run[data-pinned="true"] .prc__model {
+  top: clamp(1rem, 7svh, 4.5rem);
+}
+.prc__run[data-pinned="true"] .prc__lines {
+  gap: 1.8svh;
+}
+.prc__run[data-pinned="true"] .prc__lines li {
+  gap: 0.4rem;
+}
+.prc__run[data-pinned="true"] .prc__lines .t-head {
+  font-size: var(--step-title);
+}
+.prc__run[data-pinned="true"] .prc__lines p {
+  max-width: 46ch;
+}
+.prc__run[data-pinned="true"] .prc__cta {
+  margin-top: 2.4svh;
+}
+.prc__run[data-pinned="true"] .prc__lines li {
+  transition:
+    color 0.5s var(--ease),
+    translate 0.7s var(--ease);
+}
+.prc__run[data-pinned="true"] .prc__lines li .soft {
+  transition: color 0.5s var(--ease);
+}
+.prc__run[data-pinned="true"] .prc__lines li:not([data-state="on"]),
+.prc__run[data-pinned="true"] .prc__lines li:not([data-state="on"]) .soft {
+  color: var(--dim-on-ink);
+}
+.prc__run[data-pinned="true"] .prc__lines li[data-state="next"] {
+  translate: -1rem 0;
 }
 
 .iso {
   position: absolute;
   inset: 0;
-  --u: min(3.5vw, 2.05svh, 1rem);
-  --chalk: color-mix(in oklab, var(--paper-100) 78%, transparent);
+  --u: min(3.4cqw, 4.6cqh);
 }
 @media (min-width: 64rem) {
   .iso {
-    --u: min(1.9vw, 3svh, 1.6rem);
+    --u: 4.1cqw;
   }
 }
 .iso__world {
@@ -105,11 +126,7 @@
 .iso__ground {
   position: absolute;
   inset: 0;
-  border: 1px solid color-mix(in oklab, var(--paper-100) 18%, transparent);
-  background-image:
-    linear-gradient(color-mix(in oklab, var(--paper-100) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--paper-100) 8%, transparent) 1px, transparent 1px);
-  background-size: calc(2 * var(--u)) calc(2 * var(--u));
+  background: var(--ink-2);
 }
 .iso__plot {
   position: absolute;
@@ -121,37 +138,18 @@
   fill: none;
 }
 .iso__plotline {
-  stroke: var(--gold-400);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 4;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
   vector-effect: non-scaling-stroke;
 }
 .iso__survey {
-  stroke: var(--chalk);
-  stroke-width: 1;
-  stroke-dasharray: 2 4;
+  stroke: var(--soft-on-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
   vector-effect: non-scaling-stroke;
   opacity: 0;
-  transition: opacity var(--dur-2) var(--ease-out);
-}
-.iso__dim {
-  position: absolute;
-  font-size: calc(0.95 * var(--u));
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--gold-300);
-  white-space: nowrap;
-}
-.iso__dim--w {
-  left: calc(4 * var(--u));
-  top: calc(17.8 * var(--u));
-  width: calc(12 * var(--u));
-  text-align: center;
-}
-.iso__dim--d {
-  left: calc(2.9 * var(--u));
-  top: calc(10 * var(--u));
-  transform: translate(-50%, -50%) rotate(90deg);
+  transition: opacity var(--dur-2) var(--ease);
 }
 
 .iso__box {
@@ -165,19 +163,18 @@
   --g: 0;
   opacity: 0;
   transition:
-    --g 0.9s var(--ease-out) var(--delay),
-    opacity 0.5s var(--ease-out) var(--delay);
+    --g 0.9s var(--ease) var(--delay),
+    opacity 0.5s var(--ease) var(--delay);
 }
+/* Rangka gambar: bidang tembus pandang seperti kapur di kertas arang */
 .iso__face {
   position: absolute;
-  border: 1px solid var(--chalk);
-  background: color-mix(in oklab, var(--ink-900) 70%, transparent);
-  transition:
-    background-color 0.7s var(--ease-out) var(--delay),
-    border-color 0.7s var(--ease-out) var(--delay);
+  background: rgb(242 241 237 / 0.12);
+  transition: background-color 0.7s var(--ease) var(--delay);
 }
 .iso__face--top {
   inset: 0;
+  background: rgb(242 241 237 / 0.22);
   transform: translateZ(calc(var(--h) * var(--u) * var(--g)));
 }
 .iso__face--front {
@@ -193,16 +190,14 @@
   top: 0;
   width: calc(var(--h) * var(--u));
   height: 100%;
+  background: rgb(242 241 237 / 0.07);
   transform-origin: left;
   transform: rotateY(-90deg) scaleX(var(--g));
 }
 .iso__win {
   position: absolute;
-  border: 1px solid var(--chalk);
-  transition:
-    background-color 0.8s var(--ease-out),
-    box-shadow 0.8s var(--ease-out),
-    border-color 0.8s var(--ease-out);
+  background: rgb(242 241 237 / 0.14);
+  transition: background-color 0.8s var(--ease);
 }
 
 /* Tahap 2: patok ukur dan garis ukur */
@@ -213,49 +208,45 @@
   --g: 1;
   opacity: 1;
 }
-.iso__box--stake .iso__face {
-  background: var(--gold-400);
-  border-color: var(--gold-300);
+.iso__box--stake .iso__face--top {
+  background: var(--gold);
 }
-/* Tahap 3: rangka gambar (wireframe) */
+.iso__box--stake .iso__face--front {
+  background: var(--gold-press);
+}
+.iso__box--stake .iso__face--left {
+  background: #a8730a;
+}
+/* Tahap 3: rangka gambar */
 .iso:is([data-step="3"], [data-step="4"], [data-step="5"]) .iso__box {
   --g: 1;
   opacity: 1;
 }
 /* Tahap 4: dinding dan lantai terisi; atap masih rangka */
-.iso:is([data-step="4"], [data-step="5"]) .iso__box:is(.iso__box--wall, .iso__box--slab, .iso__box--post) .iso__face {
-  border-color: color-mix(in oklab, var(--ink-900) 30%, transparent);
-}
 .iso:is([data-step="4"], [data-step="5"]) .iso__box:is(.iso__box--wall, .iso__box--slab, .iso__box--post) .iso__face--top {
-  background: var(--paper-50);
+  background: var(--paper);
 }
 .iso:is([data-step="4"], [data-step="5"]) .iso__box:is(.iso__box--wall, .iso__box--slab, .iso__box--post) .iso__face--front {
-  background: var(--paper-200);
+  background: #cfccc4;
 }
 .iso:is([data-step="4"], [data-step="5"]) .iso__box:is(.iso__box--wall, .iso__box--slab, .iso__box--post) .iso__face--left {
-  background: #b9b09d;
+  background: #a5a198;
 }
 .iso:is([data-step="4"], [data-step="5"]) .iso__win {
-  border-color: color-mix(in oklab, var(--ink-900) 55%, transparent);
-  background: color-mix(in oklab, var(--ink-900) 78%, transparent);
+  background: var(--ink-2);
 }
 /* Tahap 5: atap terpasang, lampu menyala, patok dicabut */
-.iso[data-step="5"] .iso__box--roof .iso__face {
-  border-color: var(--ink-950);
-}
 .iso[data-step="5"] .iso__box--roof .iso__face--top {
-  background: var(--ink-700);
+  background: #8f8b82;
 }
 .iso[data-step="5"] .iso__box--roof .iso__face--front {
-  background: var(--ink-800);
+  background: #6d6961;
 }
 .iso[data-step="5"] .iso__box--roof .iso__face--left {
-  background: var(--ink-950);
+  background: #55524c;
 }
 .iso[data-step="5"] .iso__win {
-  background: var(--gold-300);
-  border-color: var(--gold-600);
-  box-shadow: 0 0 calc(1.2 * var(--u)) color-mix(in oklab, var(--gold-400) 75%, transparent);
+  background: var(--gold);
 }
 .iso[data-step="5"] .iso__box--stake {
   --g: 0;

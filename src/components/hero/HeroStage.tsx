@@ -105,7 +105,8 @@ export function HeroStage({ renderAlt, compareLabel }: Props) {
         pointer.y = Math.cos(now / 3400) * 0.2;
       }
       section.style.setProperty("--p", progress.toFixed(4));
-      const stage = progress < 0.2 ? "0" : progress < 0.68 ? "1" : "2";
+      // Tahap 3: keterangan dilepas sebelum hero ikut tergulir ke bawah rel.
+      const stage = progress < 0.2 ? "0" : progress < 0.68 ? "1" : progress < 0.93 ? "2" : "3";
       if (stage !== lastStage) {
         lastStage = stage;
         section.dataset.stage = stage;

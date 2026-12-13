@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Step = { name: string; body: string; tag: string };
+type Step = { line: string; body: string };
 type BoxProps = { x: number; y: number; w: number; d: number; h: number; z?: number; kind?: string; delay?: number; drop?: number; children?: React.ReactNode; left?: React.ReactNode };
 
 /** Balok isometrik dari tiga bidang CSS 3D (atas, depan, kiri). Satuan = meter denah. */
@@ -18,45 +18,86 @@ function Box({ x, y, w, d, h, z = 0, kind = "wall", delay = 0, drop = 0, childre
 }
 
 /**
- * Alur kerja lima tahap. Model rumah isometrik tersusun mengikuti tahap yang sedang dibaca:
- * lahan → patok ukur → rangka gambar → dinding → atap dan lampu.
+ * Alur kerja ditulis sebagai lima kalimat yang menuruni tangga dari kiri ke kanan.
+ * Di layar lebar panggungnya ditahan: tiap potong gulir menyalakan satu kalimat dan
+ * menambah satu tahap pada rumah isometrik (lahan → patok ukur → rangka gambar →
+ * dinding → atap dan lampu). Bila panggung tidak muat di layar, atau motion dikurangi,
+ * tidak ada yang ditahan dan model mengikuti kalimat yang masuk layar.
  */
-export function ProcessStack({ steps, stepLabel, modelAlt }: { steps: Step[]; stepLabel: string; modelAlt: string }) {
-  const [active, setActive] = useState(steps.length - 1);
-  const listRef = useRef<HTMLOListElement>(null);
+export function ProcessStack({ steps, modelAlt, children }: { steps: Step[]; modelAlt: string; children?: React.ReactNode }) {
+  const [active, setActive] = useState(steps.length);
+  const [pinned, setPinned] = useState(false);
+  const runRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const items = Array.from(listRef.current?.children ?? []) as HTMLElement[];
-    if (!items.length || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index));
-        }
-      },
-      // Layar sempit: model menempel di separuh atas, jadi garis baca turun ke bawahnya.
-      { rootMargin: window.matchMedia("(min-width: 64rem)").matches ? "-52% 0px -46% 0px" : "-72% 0px -26% 0px" },
-    );
-    items.forEach((el) => io.observe(el));
-    // Sebelum section tercapai, model mulai dari tahap pertama.
-    const first = items[0].getBoundingClientRect();
-    if (first.top > window.innerHeight * 0.7) setActive(0);
-    return () => io.disconnect();
-  }, []);
+    const run = runRef.current;
+    const root = rootRef.current;
+    if (!run || !root) return;
+    const mq = window.matchMedia("(min-width: 64rem) and (prefers-reduced-motion: no-preference)");
+    const count = steps.length;
+    let raf = 0;
+    let pin = false;
+
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      if (pin) {
+        const rect = run.getBoundingClientRect();
+        const travel = rect.height - root.offsetHeight;
+        const top = parseFloat(getComputedStyle(root).top) || 0;
+        const progress = travel > 0 ? (top - rect.top) / travel : 1;
+        setActive(Math.min(count, Math.max(1, Math.floor(progress * count) + 1)));
+        return;
+      }
+      // Tidak ditahan: tiap kalimat yang masuk layar menambah satu tahap pada model.
+      let passed = 0;
+      root.querySelectorAll<HTMLElement>(".prc__lines > li").forEach((li) => {
+        if (li.getBoundingClientRect().top < vh * 0.72) passed += 1;
+      });
+      setActive(Math.min(count, Math.max(1, passed)));
+    };
+    const tick = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    const layout = () => {
+      // Coba mode ditahan lebih dulu, lalu batalkan bila isinya tidak muat di panggung.
+      run.dataset.pinned = String(mq.matches);
+      run.style.height = "";
+      const lines = root.querySelector<HTMLElement>(".prc__lines");
+      const cta = root.querySelector<HTMLElement>(".prc__cta");
+      const need = (lines?.offsetHeight ?? 0) + (cta ? cta.offsetHeight + (parseFloat(getComputedStyle(cta).marginTop) || 0) : 0);
+      pin = mq.matches && need <= root.clientHeight - 16;
+      run.dataset.pinned = String(pin);
+      if (pin) run.style.height = `${root.offsetHeight + window.innerHeight * 0.42 * count}px`;
+      setPinned(pin);
+      tick();
+    };
+
+    layout();
+    document.fonts?.ready.then(layout).catch(() => {});
+    window.addEventListener("scroll", tick, { passive: true });
+    window.addEventListener("resize", layout);
+    mq.addEventListener("change", layout);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", tick);
+      window.removeEventListener("resize", layout);
+      mq.removeEventListener("change", layout);
+    };
+  }, [steps.length]);
 
   return (
-    <div className="proc">
-      <div className="proc__model">
-        <div className="iso" data-step={active + 1} role="img" aria-label={modelAlt}>
+    <div className="prc__run" ref={runRef}>
+    <div className="prc__stack" ref={rootRef}>
+      <div className="prc__model">
+        <div className="iso" data-step={active} role="img" aria-label={modelAlt}>
           <div className="iso__world">
             <div className="iso__ground" />
             <svg className="iso__plot" viewBox="0 0 120 150" aria-hidden>
-              <rect x="0.75" y="0.75" width="118.5" height="148.5" className="iso__plotline" />
+              <rect x="1" y="1" width="118" height="148" className="iso__plotline" />
               <path className="iso__survey" d="M0 0 120 150M120 0 0 150" />
-              <circle className="iso__survey" cx="60" cy="75" r="7" />
             </svg>
-            <span className="iso__dim iso__dim--w">12 m</span>
-            <span className="iso__dim iso__dim--d">15 m</span>
             {/* Patok ukur */}
             <Box kind="stake" x={3.85} y={2.35} w={0.3} d={0.3} h={1.3} />
             <Box kind="stake" x={15.85} y={2.35} w={0.3} d={0.3} h={1.3} delay={0.08} />
@@ -76,22 +117,24 @@ export function ProcessStack({ steps, stepLabel, modelAlt }: { steps: Step[]; st
             <Box kind="roof" x={7.7} y={3.9} w={8.1} d={7.4} h={0.26} z={6.05} delay={0.42} drop={3} />
           </div>
         </div>
-        <p className="proc__tag" aria-hidden>
-          <span>{String(active + 1).padStart(2, "0")}</span>
-          {steps[active].tag}
-        </p>
       </div>
-      <ol className="proc__steps" ref={listRef}>
-        {steps.map((step, i) => (
-          <li key={step.name} data-index={i} className={i === active ? "is-active" : undefined}>
-            <span className="proc__no">
-              {stepLabel} {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3 className="h3">{step.name}</h3>
-            <p className="body">{step.body}</p>
-          </li>
-        ))}
+      <ol className="prc__lines">
+        {steps.map((step, i) => {
+          const Line = i === 0 ? "h2" : "h3";
+          return (
+            <li key={step.line} style={{ "--s": i } as React.CSSProperties} data-state={!pinned || i + 1 === active ? "on" : i + 1 < active ? "past" : "next"}>
+              <Line className="t-head" data-reveal>
+                {step.line}
+              </Line>
+              <p className="t-body soft" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+                {step.body}
+              </p>
+            </li>
+          );
+        })}
       </ol>
+      {children}
+    </div>
     </div>
   );
 }

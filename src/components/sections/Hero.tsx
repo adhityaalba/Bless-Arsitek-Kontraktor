@@ -1,14 +1,18 @@
-import Link from "next/link";
 import { HeroStage } from "@/components/hero/HeroStage";
 import { heroSrcSet } from "@/components/hero/heroImages";
 import { ArrowRight } from "@/components/ui/icons";
 import { WaButton } from "@/components/ui/WaButton";
-import type { Dict, Locale } from "@/content/dictionaries";
+import type { Dict } from "@/content/dictionaries";
 
-export function Hero({ lang, dict }: { lang: Locale; dict: Dict }) {
+/**
+ * Layar pertama: satu gambar penuh dengan judul besar di kiri bawah.
+ * Saat digulir, judul naik dan memudar, sketsa kapur berubah menjadi bangunan,
+ * dua keterangan bergantian, dan meteran di kanan bawah menunjukkan tahapnya.
+ */
+export function Hero({ dict }: { dict: Dict }) {
   const h = dict.hero;
   return (
-    <section className="hero" id="top" data-theme="dark" data-hero data-stage="0" data-content="on">
+    <section className="hero" id="top" data-hero data-stage="0">
       <div className="hero__pin">
         <div className="hero__media">
           <picture className="hero__poster">
@@ -17,50 +21,41 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dict }) {
           </picture>
           <HeroStage renderAlt={h.renderAlt} compareLabel={h.compare} />
         </div>
-        <div className="hero__scrim" aria-hidden />
         <div className="hero__ui">
-          <div className="container hero__content">
-            <p className="hero__label">
-              <span className="sheet__no">{h.sheet}</span>
-              {h.label}
-            </p>
-            <h1 className="h-hero hero__title">{h.title}</h1>
-            <p className="lead hero__sub">{h.sub}</p>
+          <div className="hero__scrim hero__scrim--top" aria-hidden />
+          <div className="hero__scrim hero__scrim--foot" aria-hidden />
+          <div className="wrap hero__intro">
+            <h1 className="hero__title">
+              {h.title.map((line, i) => (
+                <span key={line} className="hero__line" style={{ "--l": i } as React.CSSProperties}>
+                  <span>{line}</span>{" "}
+                </span>
+              ))}
+            </h1>
+            <p className="t-lead hero__lead">{h.lead}</p>
             <div className="hero__actions">
               <WaButton message={dict.wa.general}>{h.cta}</WaButton>
-              <Link href={`/${lang}/portofolio`} className="btn btn--line">
-                {h.secondary}
-                <ArrowRight className="btn__icon" />
-              </Link>
+              <a className="link" href="#karya">
+                {h.seeWork}
+                <ArrowRight className="arrow" />
+              </a>
             </div>
           </div>
-
-          <ol className="container hero__captions">
+          <ol className="wrap hero__captions">
             {h.stages.map((stage, i) => (
-              <li key={stage.name} data-index={i}>
-                <p className="h3">{stage.title}</p>
-                <p>{stage.body}</p>
-                {i === h.stages.length - 1 && (
-                  <WaButton message={dict.wa.general} size="sm">
-                    {h.cta}
-                  </WaButton>
-                )}
+              <li key={stage.title} data-index={i + 1}>
+                <p className="t-title">{stage.title}</p>
+                <p className="t-lead">{stage.body}</p>
               </li>
             ))}
           </ol>
-
-          <div className="container hero__ruler" aria-hidden>
-            <span className="hero__note">{h.note}</span>
-            <div className="hero__track">
-              <span className="hero__fill" />
-              {h.stages.map((stage, i) => (
-                <span key={stage.name} className="hero__tick" data-index={i}>
-                  <i>{String(i + 1).padStart(2, "0")}</i>
-                  {stage.name}
-                </span>
-              ))}
-            </div>
-            <span className="hero__scroll">{h.scroll}</span>
+          <div className="hero__steps" aria-hidden="true">
+            <i className="hero__meter">
+              <b />
+            </i>
+            {h.steps.map((step) => (
+              <span key={step}>{step}</span>
+            ))}
           </div>
         </div>
       </div>

@@ -1,43 +1,43 @@
-import { SheetLabel } from "@/components/ui/SheetLabel";
+import { heroSrcSet } from "@/components/hero/heroImages";
 import type { Dict } from "@/content/dictionaries";
 
+/** Lima masalah yang dicegah di atas kertas: pernyataan penuh lebar, tabel didorong ke kanan. */
 export function Compare({ dict }: { dict: Dict }) {
   const c = dict.compare;
   return (
-    <section className="section cmp" data-theme="paper" id="sebelum-membangun">
-      <div className="container">
-        <SheetLabel no={c.sheet}>{c.label}</SheetLabel>
-        <div className="section-head">
-          <h2 className="h2" data-reveal>
-            {c.title}
-          </h2>
-          <p className="lead" data-reveal>
-            {c.lead}
-          </p>
-        </div>
-        <div className="cmp__table" role="table" aria-label={c.label}>
-          <div className="cmp__row cmp__row--head" role="row">
-            <span role="columnheader" className="cmp__col cmp__col--risk">
-              {c.without}
-            </span>
-            <span role="columnheader" className="cmp__col cmp__col--answer">
-              {c.with}
-            </span>
+    <section className="sec cmp" data-field="stone">
+      <div className="wrap">
+        <h2 className="t-head cmp__title" data-reveal>
+          {c.title}
+        </h2>
+        <div className="g12 cmp__body">
+          <div className="frame cmp__photo" data-reveal="img">
+            <picture>
+              <img src="/images/hero/sketch-p-900.webp" srcSet={heroSrcSet("sketch", "p")} sizes="(min-width: 64rem) 24vw, 60vw" alt={c.photoAlt} loading="lazy" decoding="async" />
+            </picture>
           </div>
-          {c.rows.map((row, i) => (
-            <div className="cmp__row" role="row" key={row.risk} data-reveal style={{ "--reveal-delay": `${i * 0.05}s` } as React.CSSProperties}>
-              <p role="cell" className="cmp__col cmp__col--risk">
-                <span className="cmp__no">R{i + 1}</span>
-                <span className="cmp__risk">{row.risk}</span>
-              </p>
-              <p role="cell" className="cmp__col cmp__col--answer">
-                <svg className="cmp__check" viewBox="0 0 24 24" aria-hidden>
-                  <path d="M4 12.5 9.5 18 20 6" />
-                </svg>
-                {row.answer}
-              </p>
-            </div>
-          ))}
+          <table className="cmp__table">
+            <thead>
+              <tr>
+                <th scope="col" className="t-small soft">
+                  {c.without}
+                </th>
+                <th scope="col" className="t-small soft">
+                  {c.with}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {c.rows.map((row, i) => (
+                <tr key={row.risk} data-reveal style={{ "--i": i } as React.CSSProperties}>
+                  <td className="cmp__risk soft">
+                    <span>{row.risk}</span>
+                  </td>
+                  <td>{row.answer}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

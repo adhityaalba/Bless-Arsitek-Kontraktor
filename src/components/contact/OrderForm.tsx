@@ -109,11 +109,11 @@ export function OrderForm({ labels, intro, outro }: { labels: Labels; intro: str
         </div>
       </div>
       <div className="frm__foot">
-        <button type="submit" className="btn btn--gold">
+        <button type="submit" className="btn btn--block">
           <WhatsApp className="btn__icon" />
           {labels.submit}
         </button>
-        <p className="small">{labels.opening}</p>
+        <p className="t-small soft">{labels.opening}</p>
       </div>
     </form>
   );

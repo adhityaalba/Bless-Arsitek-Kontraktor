@@ -1,67 +1,50 @@
-import { MapEmbed } from "@/components/contact/MapEmbed";
 import { OrderForm } from "@/components/contact/OrderForm";
-import { ArrowUpRight } from "@/components/ui/icons";
-import { SheetLabel } from "@/components/ui/SheetLabel";
+import { heroSrcSet } from "@/components/hero/heroImages";
 import { business } from "@/content/business";
 import type { Dict } from "@/content/dictionaries";
 import { waLink } from "@/lib/whatsapp";
 
+/** Satu foto penuh dan satu kartu padat berisi form order. */
 export function Contact({ dict }: { dict: Dict }) {
   const c = dict.contact;
-  const a = business.address;
-  const admin1 = waLink(dict.wa.general);
-  const admin2 = waLink(dict.wa.general, business.whatsappSecondary);
+  const admins = [
+    { label: c.admin1, display: business.whatsappDisplay, href: waLink(dict.wa.general) },
+    { label: c.admin2, display: business.whatsappSecondaryDisplay, href: waLink(dict.wa.general, business.whatsappSecondary) },
+  ];
   return (
-    <section className="section section--grid" data-theme="dark" id="kontak">
-      <div className="container">
-        <SheetLabel no={c.sheet}>{c.label}</SheetLabel>
-        <div className="ct__grid">
-          <div className="ct__main">
-            <h2 className="h2" data-reveal>
-              {c.title}
-            </h2>
-            <p className="lead" data-reveal>
-              {c.lead}
-            </p>
-            <OrderForm labels={c.form} intro={dict.wa.formIntro} outro={dict.wa.formOutro} />
+    <section className="ctc" id="kontak" data-field="ink">
+      <picture className="ctc__photo">
+        <source media="(max-aspect-ratio: 4/5)" srcSet={heroSrcSet("render", "p")} sizes="100vw" />
+        <img src="/images/hero/render-l-1600.webp" srcSet={heroSrcSet("render", "l")} sizes="100vw" alt={c.photoAlt} loading="lazy" decoding="async" />
+      </picture>
+      <div className="wrap ctc__in">
+        <div className="ctc__card" data-field="stone" data-reveal>
+          <h2 className="t-title">{c.title}</h2>
+          <p className="t-body soft">{c.lead}</p>
+          <OrderForm labels={c.form} intro={dict.wa.formIntro} outro={dict.wa.formOutro} />
+          <div className="ctc__direct">
+            <p className="t-small soft">{c.direct}</p>
+            <ul>
+              {admins.map((admin) => (
+                <li key={admin.label}>
+                  <span className="t-small soft">{admin.label}</span>
+                  {admin.href ? (
+                    <a className="link tnum" href={admin.href} target="_blank" rel="noopener noreferrer">
+                      {admin.display}
+                    </a>
+                  ) : (
+                    <span className="tnum">{admin.display}</span>
+                  )}
+                </li>
+              ))}
+              <li>
+                <span className="t-small soft">{c.email}</span>
+                <a className="link" href={`mailto:${business.email}`}>
+                  {business.email}
+                </a>
+              </li>
+            </ul>
           </div>
-          <aside className="ct__side" aria-label={c.direct}>
-            <h3 className="ct__sidehead">{c.direct}</h3>
-            <dl className="ct__list">
-              <div>
-                <dt>WhatsApp · {c.admin1}</dt>
-                <dd>{admin1 ? <a href={admin1} target="_blank" rel="noopener noreferrer">{business.whatsappDisplay}</a> : business.whatsappDisplay}</dd>
-              </div>
-              <div>
-                <dt>WhatsApp · {c.admin2}</dt>
-                <dd>{admin2 ? <a href={admin2} target="_blank" rel="noopener noreferrer">{business.whatsappSecondaryDisplay}</a> : business.whatsappSecondaryDisplay}</dd>
-              </div>
-              <div>
-                <dt>{c.email}</dt>
-                <dd>
-                  <a href={`mailto:${business.email}`}>{business.email}</a>
-                </dd>
-              </div>
-              <div>
-                <dt>{c.office}</dt>
-                <dd>
-                  <address>
-                    {a.street}, {a.area}
-                    <br />
-                    {a.city}, {a.region} {a.postalCode}
-                  </address>
-                  <a className="link" href={business.mapsUrl} target="_blank" rel="noopener noreferrer">
-                    {c.maps}
-                    <ArrowUpRight />
-                  </a>
-                </dd>
-              </div>
-            </dl>
-            <p className="small">
-              {c.hours} {c.area}
-            </p>
-            <MapEmbed src={business.mapsEmbed} title={c.mapTitle} label={c.loadMap} />
-          </aside>
         </div>
       </div>
     </section>

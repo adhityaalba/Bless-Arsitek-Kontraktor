@@ -1,20 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { notFound } from "next/navigation";
 import { business } from "@/content/business";
 import { getDictionary, hasLocale, locales } from "@/content/dictionaries";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-bodoni",
+  variable: "--font-archivo",
   display: "swap",
-  axes: ["opsz"],
-});
-const instrument = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
+  weight: ["400", "600"],
 });
 
 export function generateStaticParams() {
@@ -47,21 +42,22 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1e1c19",
-  colorScheme: "dark",
+  themeColor: "#1a1917",
+  colorScheme: "light",
 };
 
 /**
- * Menyalakan kelas `motion` sebelum paint agar reveal tidak berkedip.
- * Bila skrip utama gagal dimuat, kelas dilepas lagi sehingga konten tetap tampak.
+ * Sebelum paint: kelas `js` menandai skrip berjalan (rel boleh transparan di atas gambar),
+ * kelas `motion` menyalakan reveal. Bila skrip utama gagal dimuat, `motion` dilepas lagi
+ * sehingga konten tetap tampak.
  */
-const motionBoot = `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion');setTimeout(function(){if(!window.__blessMotion)d.classList.remove('motion')},4500)}catch(e){}})()`;
+const motionBoot = `(function(){try{var d=document.documentElement;d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion');setTimeout(function(){if(!window.__blessMotion)d.classList.remove('motion')},4500)}catch(e){}})()`;
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={lang} className={`${bodoni.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={archivo.variable} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: motionBoot }} />
         {children}

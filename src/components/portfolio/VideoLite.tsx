@@ -26,7 +26,7 @@ export function VideoLite({ id, title, playLabel }: { id: string; title: string;
           </button>
         )}
       </div>
-      <figcaption>{title}</figcaption>
+      <figcaption className="t-body">{title}</figcaption>
     </figure>
   );
 }

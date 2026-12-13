@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { MotionLayer } from "@/components/motion/MotionLayer";
+import { About } from "@/components/sections/About";
 import { Compare } from "@/components/sections/Compare";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
@@ -7,12 +8,12 @@ import { FloatingWa } from "@/components/sections/FloatingWa";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
-import { OneDoor } from "@/components/sections/OneDoor";
-import { PortfolioPreview } from "@/components/sections/PortfolioPreview";
+import { Names } from "@/components/sections/Names";
 import { Process } from "@/components/sections/Process";
-import { Proof } from "@/components/sections/Proof";
+import { Quotes } from "@/components/sections/Quotes";
 import { Services } from "@/components/sections/Services";
 import { Styles } from "@/components/sections/Styles";
+import { Work } from "@/components/sections/Work";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { getDictionary, hasLocale } from "@/content/dictionaries";
 
@@ -26,15 +27,16 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         {dict.nav.skip}
       </a>
       <Header lang={lang} dict={dict} />
-      <main id="main">
-        <Hero lang={lang} dict={dict} />
-        <OneDoor dict={dict} />
+      <main id="main" className="main--under-bar">
+        <Hero dict={dict} />
+        <About lang={lang} dict={dict} />
         <Services dict={dict} />
         <Styles dict={dict} />
-        <PortfolioPreview lang={lang} dict={dict} />
+        <Work lang={lang} dict={dict} />
+        <Names lang={lang} dict={dict} />
+        <Quotes lang={lang} dict={dict} />
         <Compare dict={dict} />
         <Process dict={dict} />
-        <Proof lang={lang} dict={dict} />
         <Faq dict={dict} />
         <Contact dict={dict} />
       </main>
