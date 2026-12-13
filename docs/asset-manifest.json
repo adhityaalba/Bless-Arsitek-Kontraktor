@@ -1,0 +1,186 @@
+{
+  "project": "bless-arsitek-kontraktor",
+  "updated": "2026-12-13",
+  "pipeline": "node scripts/build-assets.mjs",
+  "generated": [
+    {
+      "file": "assets/source/generated/hero-render-landscape.jpg",
+      "tool": "mcp-image",
+      "model": "gemini-3-pro-image",
+      "operation": "generate 4K 16:9",
+      "prompt_summary": "Rumah tropis modern dua lantai saat senja, cahaya hangat dari jendela, kisi kayu, kamboja di depan",
+      "dimensions": [
+        5504,
+        3072
+      ],
+      "bytes": 9211751,
+      "sha256": "0671f9f94ba1ae6f3ab2154a4c432a20f3c57fbdaca3ec0874de835a0bec87a6",
+      "derived": "public/images/hero/render-l-{1600,2560,3840}.webp, public/og.jpg",
+      "downloads_source": "dihapus setelah salinan diverifikasi",
+      "usage_note": "ilustrasi, diberi keterangan di halaman"
+    },
+    {
+      "file": "assets/source/generated/hero-sketch-landscape.jpg",
+      "tool": "mcp-image",
+      "model": "gemini-3-pro-image",
+      "operation": "edit dari hero-render-landscape (selaras piksel)",
+      "prompt_summary": "Versi sketsa kapur putih di atas kertas arang dari render yang sama",
+      "dimensions": [
+        5504,
+        3072
+      ],
+      "bytes": 7565056,
+      "sha256": "e8477a97d5cd4155ca85eca4abe8d262fcfe773170cfa107dc73cc5fd3989d82",
+      "derived": "public/images/hero/sketch-l-{1600,2560,3840}.webp",
+      "downloads_source": "dihapus setelah salinan diverifikasi",
+      "usage_note": "ilustrasi, diberi keterangan di halaman"
+    },
+    {
+      "file": "assets/source/generated/hero-render-portrait.jpg",
+      "tool": "mcp-image",
+      "model": "gemini-3-pro-image",
+      "operation": "generate 4K 9:16",
+      "prompt_summary": "Rumah yang sama dalam komposisi tegak untuk ponsel",
+      "dimensions": [
+        3072,
+        5504
+      ],
+      "bytes": 7821142,
+      "sha256": "890ac54989895bbbefdfc09bf168140a11e46300dc12f34b9dbb79b71cc1dd09",
+      "derived": "public/images/hero/render-p-{900,1440,2160}.webp",
+      "downloads_source": "dihapus setelah salinan diverifikasi",
+      "usage_note": "ilustrasi, diberi keterangan di halaman"
+    },
+    {
+      "file": "assets/source/generated/hero-sketch-portrait.jpg",
+      "tool": "mcp-image",
+      "model": "gemini-3-pro-image",
+      "operation": "edit dari hero-render-portrait (selaras piksel)",
+      "prompt_summary": "Versi sketsa kapur dari render tegak",
+      "dimensions": [
+        3072,
+        5504
+      ],
+      "bytes": 7649550,
+      "sha256": "cd73c090de16220554eabe6ff4c388a37e1f79998882e30cbb86a81dffe1359e",
+      "derived": "public/images/hero/sketch-p-{900,1440,2160}.webp",
+      "downloads_source": "dihapus setelah salinan diverifikasi",
+      "usage_note": "ilustrasi, diberi keterangan di halaman"
+    },
+    {
+      "file": "assets/source/generated/style-tropis-modern.jpg",
+      "tool": "mcp-image",
+      "model": "gemini-3-pro-image",
+      "operation": "generate 2K 4:5",
+      "prompt_summary": "Maket arsitektur gaya tropis modern di meja gambar",
+      "dimensions": [
+        1856,
+        2304
+      ],
+      "bytes": 2592840,
+      "sha256": "08b516a180360884a880e7a8d3f42aa34bb5aeb2e27044022561b82c5ecc3006",
+      "derived": "public/images/styles/tropis-modern.jpg",
+      "downloads_source": "dihapus setelah salinan diverifikasi",
+      "usage_note": "ilustrasi, diberi keterangan di halaman"
+    },
+    {
+      "file": "assets/source/generated/style-minimalis-modern.jpg",
+      "tool": "mcp-image",
+      "model": "gemini-3-pro-image",
+      "operation": "generate 2K 4:5",
+      "prompt_summary": "Maket arsitektur gaya minimalis modern",
+      "dimensions": [
+        1856,
+        2304
+      ],
+      "bytes": 2391884,
+      "sha256": "1168d67188cf4dcea381428369f7233960874fd55b5be6c47c519164229a3e3d",
+      "derived": "public/images/styles/minimalis-modern.jpg",
+      "downloads_source": "dihapus setelah salinan diverifikasi",
+      "usage_note": "ilustrasi, diberi keterangan di halaman"
+    },
+    {
+      "file": "assets/source/generated/style-industrial.jpg",
+      "tool": "mcp-image",
+      "model": "gemini-3-pro-image",
+      "operation": "generate 2K 4:5",
+      "prompt_summary": "Maket arsitektur gaya industrial",
+      "dimensions": [
+        1856,
+        2304
+      ],
+      "bytes": 2672771,
+      "sha256": "cce216be4769cf02c9bf03f3d77d029ce33466e20f8e4eb0384652ccdd3ff450",
+      "derived": "public/images/styles/industrial.jpg",
+      "downloads_source": "dihapus setelah salinan diverifikasi",
+      "usage_note": "ilustrasi, diberi keterangan di halaman"
+    },
+    {
+      "file": "assets/source/generated/style-classic-eropa.jpg",
+      "tool": "mcp-image",
+      "model": "gemini-3-pro-image",
+      "operation": "generate 2K 4:5",
+      "prompt_summary": "Maket arsitektur gaya klasik Eropa",
+      "dimensions": [
+        1856,
+        2304
+      ],
+      "bytes": 2545324,
+      "sha256": "4375be95d25effc15c0d807300ea5ce3c545b098c1f75391e684091cb21e28d2",
+      "derived": "public/images/styles/classic-eropa.jpg",
+      "downloads_source": "dihapus setelah salinan diverifikasi",
+      "usage_note": "ilustrasi, diberi keterangan di halaman"
+    },
+    {
+      "file": "assets/source/generated/hero-depth-landscape.png",
+      "tool": "lokal",
+      "model": "onnx-community/depth-anything-v2-small (@huggingface/transformers)",
+      "operation": "estimasi kedalaman dari hero-render-landscape",
+      "prompt_summary": "-",
+      "dimensions": [
+        1024,
+        572
+      ],
+      "bytes": 105674,
+      "sha256": "0ea357d54b7c43feb1ae4529f0c1dd1ee4b3f459bf1710129c0b40d4b563caaf",
+      "derived": "public/images/hero/depth-l.jpg",
+      "downloads_source": "tidak ada (dibuat di scratchpad sesi)",
+      "usage_note": "ilustrasi, diberi keterangan di halaman"
+    },
+    {
+      "file": "assets/source/generated/hero-depth-portrait.png",
+      "tool": "lokal",
+      "model": "onnx-community/depth-anything-v2-small (@huggingface/transformers)",
+      "operation": "estimasi kedalaman dari hero-render-portrait",
+      "prompt_summary": "-",
+      "dimensions": [
+        576,
+        1032
+      ],
+      "bytes": 53224,
+      "sha256": "8a894f281cca17daa66cbed23bdbe294d52c98b9a978561ed591fe9e1630010c",
+      "derived": "public/images/hero/depth-p.jpg",
+      "downloads_source": "tidak ada (dibuat di scratchpad sesi)",
+      "usage_note": "ilustrasi, diberi keterangan di halaman"
+    }
+  ],
+  "client": {
+    "directory": "assets/source/client",
+    "count": 42,
+    "origin": "website lama klien (https://blessarsitekkontraktor.com/, penyimpanan publik) dan thumbnail YouTube klien, diunduh 2026-12-13",
+    "contents": "35 gambar portofolio (34 dipakai), logo.png, 6 thumbnail yt-<id>.jpg",
+    "permission": "diasumsikan milik klien; perlu konfirmasi pemilik sebelum publikasi",
+    "derived": "public/images/portfolio/*.jpg, public/images/video/*.jpg, public/images/logo.png, public/images/logo-mark.png, src/app/icon.png, src/app/apple-icon.png"
+  },
+  "higgsfield": {
+    "ledger": "docs/higgsfield-ledger.json",
+    "spent": 0,
+    "cap": 15
+  },
+  "styles_public": [
+    "classic-eropa.jpg",
+    "industrial.jpg",
+    "minimalis-modern.jpg",
+    "tropis-modern.jpg"
+  ]
+}

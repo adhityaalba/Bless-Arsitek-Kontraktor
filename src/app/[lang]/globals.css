@@ -1,0 +1,653 @@
+@import "tailwindcss";
+@import "../../styles/hero.css";
+@import "../../styles/sections.css";
+@import "../../styles/process.css";
+
+/* ───────────── Design tokens: "Dari garis ke bangunan" ───────────── */
+:root {
+  /* Arang kertas gambar, kertas kalkir, emas & perak dari logo Bless */
+  --ink-950: #141210;
+  --ink-900: #1e1c19;
+  --ink-800: #2a2723;
+  --ink-700: #3b3731;
+  --paper-50: #faf7f0;
+  --paper-100: #f3efe6;
+  --paper-200: #e8e1d3;
+  --paper-300: #d6cdbb;
+  --gold-300: #f4c25a;
+  --gold-400: #e9a31a;
+  --gold-600: #b3760a;
+  --gold-700: #845608;
+  --silver-300: #cbc8c1;
+  --silver-500: #96928a;
+  --pencil-red: #b93a2b;
+  --wa: #177a45;
+
+  --font-display: var(--font-bodoni), "Bodoni MT", Didot, Georgia, serif;
+  --font-body: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+
+  /* Skala tipografi fluid: satu peran, satu gaya */
+  --fs-hero: clamp(2.5rem, 1.35rem + 4.9vw, 5.5rem);
+  --fs-h2: clamp(1.9rem, 1.3rem + 2.5vw, 3.25rem);
+  --fs-h3: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+  --fs-lead: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+
+  --lh-tight: 1.04;
+  --lh-heading: 1.12;
+  --lh-body: 1.65;
+
+  --space-section: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --container: 80rem;
+  --radius: 2px;
+  --header-h: 4.25rem;
+
+  --ease-out: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 0.25s;
+  --dur-2: 0.6s;
+  --dur-3: 1s;
+}
+
+/* Tema per section */
+[data-theme="dark"] {
+  --bg: var(--ink-900);
+  --surface: var(--ink-800);
+  --fg: var(--paper-100);
+  --muted: #b9b4a9;
+  --line: color-mix(in oklab, var(--paper-100) 16%, transparent);
+  --line-strong: color-mix(in oklab, var(--paper-100) 34%, transparent);
+  --accent: var(--gold-400);
+  --accent-text: var(--gold-300);
+  --grid: color-mix(in oklab, var(--paper-100) 5%, transparent);
+}
+[data-theme="paper"] {
+  --bg: var(--paper-100);
+  --surface: var(--paper-50);
+  --fg: var(--ink-900);
+  --muted: #5d574e;
+  --line: color-mix(in oklab, var(--ink-900) 16%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink-900) 40%, transparent);
+  --accent: var(--gold-400);
+  --accent-text: var(--gold-700);
+  --grid: color-mix(in oklab, var(--ink-900) 5%, transparent);
+}
+
+/* ───────────── Dasar ───────────── */
+html {
+  background: var(--ink-900);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--paper-100);
+  background: var(--ink-900);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+[data-theme] {
+  background: var(--bg);
+  color: var(--fg);
+}
+::selection {
+  background: var(--gold-400);
+  color: var(--ink-950);
+}
+:focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 3px;
+}
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  position: relative;
+  padding-block: var(--space-section);
+}
+/* Garis grid kertas gambar yang sangat tipis */
+.section--grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  background-position: center top;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+.section > .container {
+  position: relative;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--gold-400);
+  color: var(--ink-950);
+  font-weight: 600;
+  transition: top var(--dur-1) var(--ease-out);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ───────────── Tipografi ───────────── */
+.h-hero,
+.h2,
+.h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "opsz" 60;
+  text-wrap: balance;
+}
+.h-hero {
+  font-size: var(--fs-hero);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+  letter-spacing: -0.015em;
+  max-width: 22ch;
+}
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  font-variation-settings: "opsz" 28;
+  font-weight: 600;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+.body {
+  color: var(--muted);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.small {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+/* Label kop gambar: nomor lembar + nama bagian */
+.sheet {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+.sheet__no {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  letter-spacing: 0.12em;
+}
+.sheet__rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+
+.section-head {
+  display: grid;
+  gap: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+/* ───────────── Tombol ───────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  text-align: center;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn--gold {
+  background: var(--gold-400);
+  color: var(--ink-950);
+}
+.btn--gold:hover {
+  background: var(--gold-300);
+}
+.btn--line {
+  border-color: var(--line-strong);
+  color: var(--fg);
+}
+.btn--line:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.btn--sm {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+}
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.btn__icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+/* Tautan teks dengan garis pensil */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: linear-gradient(currentColor, currentColor) left calc(100% - 0.55rem) / 100% 1px no-repeat;
+  transition: background-size var(--dur-2) var(--ease-out);
+}
+.link:hover {
+  background-size: 0% 1px;
+  background-position: right calc(100% - 0.55rem);
+}
+.link svg {
+  width: 1em;
+  height: 1em;
+  transition: transform var(--dur-1) var(--ease-out);
+}
+.link:hover svg {
+  transform: translateX(3px);
+}
+
+/* ───────────── Reveal (aktif hanya bila JS + motion tersedia) ───────────── */
+html.motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+}
+html.motion [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-3) var(--ease-out) var(--reveal-delay, 0s),
+    transform var(--dur-3) var(--ease-out) var(--reveal-delay, 0s);
+}
+/* Mask dipasang pada anak, bukan target observer: elemen yang ter-clip penuh
+   tidak pernah dilaporkan "intersecting" oleh IntersectionObserver. */
+html.motion [data-reveal="mask"] {
+  opacity: 1;
+  transform: none;
+}
+html.motion [data-reveal="mask"] > * {
+  clip-path: inset(0 0 100% 0);
+}
+html.motion [data-reveal="mask"].is-in > * {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.2s var(--ease-in-out) var(--reveal-delay, 0s);
+}
+html.motion [data-reveal="rule"] {
+  opacity: 1;
+  transform: scaleX(0);
+}
+html.motion [data-reveal="rule"].is-in {
+  transform: none;
+  transition: transform 1.2s var(--ease-in-out);
+}
+
+/* ───────────── Header ───────────── */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  color: var(--paper-100);
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+.header.is-solid {
+  background: var(--ink-900);
+  border-bottom-color: color-mix(in oklab, var(--paper-100) 12%, transparent);
+}
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+}
+.brand__mark {
+  width: auto;
+  height: 2.4rem;
+}
+.brand__name {
+  display: grid;
+  line-height: 1;
+}
+.brand__name b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.3rem;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+}
+.brand__name span {
+  margin-top: 0.3rem;
+  font-size: 0.56rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gold-300);
+}
+@media (max-width: 26rem) {
+  .brand {
+    gap: 0.5rem;
+  }
+  .brand__name b {
+    font-size: 1.1rem;
+    letter-spacing: 0.24em;
+    margin-right: -0.24em;
+  }
+  .brand__name span {
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+  }
+}
+.nav {
+  display: none;
+  align-items: center;
+  gap: clamp(1rem, 0.2rem + 1.4vw, 2rem);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: color-mix(in oklab, var(--paper-100) 82%, transparent);
+  transition: color var(--dur-1) var(--ease-out);
+}
+.nav a:hover {
+  color: var(--gold-300);
+}
+.header__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.lang {
+  display: inline-flex;
+  border: 1px solid color-mix(in oklab, var(--paper-100) 28%, transparent);
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.lang a {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  color: color-mix(in oklab, var(--paper-100) 70%, transparent);
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
+}
+.lang a[aria-current="true"] {
+  background: var(--paper-100);
+  color: var(--ink-950);
+}
+.lang a:not([aria-current="true"]):hover {
+  color: var(--gold-300);
+}
+.header__cta {
+  display: none;
+}
+.menu-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in oklab, var(--paper-100) 28%, transparent);
+  border-radius: var(--radius);
+}
+.menu-btn span,
+.menu-btn span::before {
+  display: block;
+  width: 1.15rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-1) var(--ease-out);
+}
+.menu-btn span {
+  transform: translateY(-3px);
+}
+.menu-btn span::before {
+  content: "";
+  transform: translateY(6px);
+}
+.menu-btn[aria-expanded="true"] span {
+  transform: rotate(45deg);
+}
+.menu-btn[aria-expanded="true"] span::before {
+  transform: rotate(-90deg);
+}
+.mobile-menu {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  z-index: 49;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--ink-900);
+  color: var(--paper-100);
+  overflow-y: auto;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-0.75rem);
+  transition:
+    opacity var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out),
+    visibility 0s linear var(--dur-1);
+}
+.mobile-menu.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+.mobile-menu a.mobile-menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--paper-100) 12%, transparent);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+.mobile-menu__link small {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  color: var(--gold-300);
+  font-variant-numeric: tabular-nums;
+}
+.mobile-menu .btn {
+  margin-top: 1.5rem;
+}
+@media (min-width: 64rem) {
+  .nav {
+    display: flex;
+  }
+  .header__cta {
+    display: inline-flex;
+  }
+  .menu-btn,
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* ───────────── Footer ───────────── */
+.footer {
+  background: var(--ink-950);
+  color: var(--paper-100);
+  padding-block: clamp(3rem, 2rem + 4vw, 5rem) calc(2rem + env(safe-area-inset-bottom));
+  --muted: #a9a399;
+  --line: color-mix(in oklab, var(--paper-100) 14%, transparent);
+}
+.footer__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.footer__logo {
+  width: 9.5rem;
+  height: auto;
+}
+.footer__about {
+  margin-top: 1.25rem;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.footer h2 {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin-bottom: 0.75rem;
+}
+.footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: color-mix(in oklab, var(--paper-100) 84%, transparent);
+  transition: color var(--dur-1) var(--ease-out);
+}
+.footer li a:hover {
+  color: var(--gold-300);
+}
+.footer__base {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+@media (min-width: 48rem) {
+  .footer__grid {
+    grid-template-columns: 1.6fr 1fr 1fr;
+  }
+  .footer__base {
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+  }
+  .footer__base p:last-child {
+    text-align: right;
+  }
+}
+
+/* ───────────── WhatsApp mengambang (mobile & tablet) ───────────── */
+.fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: var(--wa);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.7);
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+}
+.fab.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.fab svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+@media (min-width: 64rem) {
+  .fab {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
