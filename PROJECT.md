@@ -38,8 +38,11 @@ Catatan: ada satu ulasan negatif terbaru di Maps. Tidak dikutip dan tidak disemb
 - 13 Desember 2026: ringkasan intake ditampilkan (scope di atas, palet, font, stack, Higgsfield tidak dipakai, tanpa deploy). Balasan user: **"run build loca"**.
 - Tambahan user di tengah build: **"git@github.com:adhityaalba/Bless-Arsitek-Kontraktor.git push ke main"** dan **"local dev server jangan dimatikan , run in bg"**.
 - Izin Git itu hanya untuk init, remote, commit dan push ke `main` pada sesi tersebut (commit `92c6e4d`, desain pertama). Sesi baru perlu izin baru.
-- 13 Desember 2026, revisi desain: user melampirkan brief rebuild clay.com dari 21st.dev dengan pesan **"inspirasi design. pastikan design jangan yg pasaran dan jangan terlihat ai slop"**. Dibaca sebagai: Clay hanya inspirasi prinsip (bukan kode, aset atau tampilannya), dan seluruh tampilan dirombak agar tidak generik. Scope, konten dan fakta tidak berubah. Perubahan revisi ini **belum di-commit**; commit/push perlu izin Git baru.
-- 13–14 Desember 2026, revisi ketiga dan keempat: user menulis **"hero section dan nvabr masih jelek"**, lalu melampirkan tangkapan layar bagian nama dengan pesan **"bagian section ini jelek, ganti design lain. berikan dsign yg bagus dan full motion . dan berikan design yg tidak pasaran."** Hero, navbar dan bagian "Tiap rumah punya nama" didesain ulang; scope, konten dan fakta tidak berubah. Belum di-commit.
+- 13 Desember 2026, revisi desain: user melampirkan brief rebuild clay.com dari 21st.dev dengan pesan **"inspirasi design. pastikan design jangan yg pasaran dan jangan terlihat ai slop"**. Dibaca sebagai: Clay hanya inspirasi prinsip (bukan kode, aset atau tampilannya), dan seluruh tampilan dirombak agar tidak generik. Scope, konten dan fakta tidak berubah. Revisi ini masuk di commit `1599850` (lihat catatan 14 Desember).
+- 13–14 Desember 2026, revisi ketiga dan keempat: user menulis **"hero section dan nvabr masih jelek"**, lalu melampirkan tangkapan layar bagian nama dengan pesan **"bagian section ini jelek, ganti design lain. berikan dsign yg bagus dan full motion . dan berikan design yg tidak pasaran."** Hero, navbar dan bagian "Tiap rumah punya nama" didesain ulang; scope, konten dan fakta tidak berubah.
+- 14 Desember 2026, izin Git: user menulis **"push ke develop kemudian merge ke main"**. Seluruh revisi di-commit sebagai `1599850` di branch baru `develop`, di-push, lalu `main` di-fast-forward ke commit itu dan di-push. Izin ini hanya untuk tindakan tersebut; sesi baru perlu izin baru.
+- 14 Desember 2026: user menulis **"push commit develop"**; pembaruan catatan ini di-commit dan di-push ke `develop` saja (`main` tidak diubah).
+- 14 Desember 2026: atas permintaan user dibuat video preview desktop (1920×1080, 60 fps, 71 detik) dari build produksi dan disimpan di folder Downloads user; video tidak masuk repo.
 
 ## Desain dan implementasi
 Art direction revisi (13 Desember 2026): **"The place carries it"**, dibagikan oleh skill `design-taste-frontend` (seed 1198183806) dan dipilih karena garis tengahnya bisa membawa gagasan khas Bless.
@@ -115,6 +118,6 @@ Blocker publikasi: belum ada deploy; domain dan `NEXT_PUBLIC_SITE_URL` perlu dip
 
 ## Handoff sesi berikut
 Status: **review**.
-- Selesai: seluruh scope yang disetujui, optimasi performa hero, dokumentasi dan manifest; revisi desain "The place carries it", bento + pinned scroll, hero + navbar baru, roda nama (semuanya belum di-commit, desain pertama ada di commit `92c6e4d`).
+- Selesai: seluruh scope yang disetujui, optimasi performa hero, dokumentasi dan manifest; revisi desain "The place carries it", bento + pinned scroll, hero + navbar baru, roda nama (commit `1599850` di `develop` dan `main`; desain pertama di commit `92c6e4d`).
 - Berikutnya: konfirmasi pemilik (email, handle YouTube, jam layanan, izin gambar), uji perangkat nyata, lalu deploy bila diminta.
 - Keputusan terbuka: `graphify-out/` di-ignore atau di-commit; perlu tidaknya CMS untuk portofolio.
